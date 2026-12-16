@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Afterglow</title>
+<meta name="description" content="A neon boat in a night storm. Plays in the browser.">
+<meta property="og:type" content="website"><meta property="og:title" content="Afterglow"><meta property="og:description" content="A neon boat in a night storm. Plays in your browser."><meta property="og:url" content="https://afterglow.suttonwwwen.workers.dev/"><meta property="og:image" content="https://afterglow.suttonwwwen.workers.dev/cover.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@suttonwwwen"><meta name="twitter:title" content="Afterglow"><meta name="twitter:description" content="A neon boat in a night storm. Plays in your browser."><meta name="twitter:image" content="https://afterglow.suttonwwwen.workers.dev/cover.jpg">
+<style>
+html,body{margin:0;height:100%;background:#07020d;overflow:hidden;font-family:Bahnschrift,"Segoe UI",sans-serif;color:#fff}
+#wrap{position:fixed;inset:0}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.ui{position:absolute;pointer-events:none;text-shadow:0 1px 8px #000a}
+#name{left:28px;top:22px;font-size:26px;letter-spacing:.02em}
+#hint{left:50%;bottom:34px;transform:translateX(-50%);font-size:17px;opacity:.9;transition:opacity 1.5s;white-space:nowrap}
+#hint b,#tip b{color:#ff8cec;font-weight:600}
+#who{right:28px;bottom:24px;font-size:14px;opacity:.55}
+#snd{position:absolute;right:24px;top:22px;background:#07020d88;border:1px solid #ffffff40;color:#fff;border-radius:6px;padding:7px 12px;font:14px Bahnschrift,"Segoe UI",sans-serif;cursor:pointer}
+#snd:focus-visible{outline:2px solid #ff3ce0}
+#tip{left:50%;bottom:34px;transform:translateX(-50%);font-size:17px;opacity:0;transition:opacity 1.2s;white-space:nowrap}.tip #tip{opacity:.9}
+#hint,#tip{background:#07020db8;border-radius:8px;padding:8px 14px}
+.touch{display:none}@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
+#stick{display:none;position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));width:148px;height:148px;border-radius:50%;background:#07020d80;border:2px solid #ffffff59;pointer-events:none;opacity:.9}
+#stick svg{position:absolute;inset:0;width:100%;height:100%}#stick path{fill:#fff;opacity:.85}#stick .go{fill:#ff8cec;opacity:1}
+#knob{position:absolute;left:47px;top:47px;width:54px;height:54px;border-radius:50%;background:#ff3ce0cc;border:2px solid #fff;box-sizing:border-box}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(pointer:coarse){#stick{display:block}}.film #stick,.clean #stick{display:none}
+#load{position:fixed;inset:0;z-index:5;background:#07020d center/cover no-repeat;transition:opacity 1s,visibility 1s;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 34px;user-select:none}
+#load::before{content:"";position:absolute;inset:0;background:linear-gradient(#07020d00 45%,#07020de0)}
+#load>*{position:relative}#load h1{margin:0 0 6px;font-size:44px;font-weight:600}#load p{margin:0 0 20px;font-size:17px;max-width:34em}
+#bar{height:3px;width:min(360px,100%);background:#ffffff2e;overflow:hidden}#bar i{display:block;height:100%;width:40%;background:#ff3ce0;animation:go 1.5s ease-in-out infinite}
+@keyframes go{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.ready #load{opacity:0;visibility:hidden}.film #load{display:none}.failed #bar{display:none}
+.driving #hint{opacity:0}.film .ui,.film #snd,.clean .ui,.clean #snd{display:none}
+@media(max-width:700px){#hint,#tip{font-size:14px;bottom:64px}#name{font-size:20px}}
+@media(pointer:coarse) and (orientation:portrait){#hint,#tip{bottom:auto;top:calc(84px + env(safe-area-inset-top))}}
+@media(pointer:coarse) and (orientation:landscape){#stick{bottom:calc(22px + env(safe-area-inset-bottom))}}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="load"><h1>Afterglow</h1><p id="msg">Building the storm. The first start takes a few seconds.</p><div id="bar"><i></i></div></div><script>window.fail=function(){if(window.ready)return;document.body.classList.add("failed");document.getElementById("msg").textContent="This device can\u0027t run the storm. Try a newer phone or a desktop browser."};addEventListener("error",fail);addEventListener("unhandledrejection",fail)</script><div id="wrap"><div id="name" class="ui">Afterglow</div><div id="hint" class="ui"><span class="mouse"><b>WASD</b> to steer, <b>drag</b> to look around, <b>scroll</b> to zoom</span><span class="touch"><b>push up</b> to go, <b>sideways</b> to turn</span></div><div id="tip" class="ui">full speed <b>into the waves</b> to jump</div><div id="who" class="ui">@suttonwwwen</div><div id="stick" aria-hidden="true"><svg viewBox="0 0 148 148"><path class="go" d="M74 9l15 20H59z"/><path d="M74 139l11-15H63zM9 74l17-13v26zM139 74l-17-13v26z"/></svg><div id="knob"></div></div><button id="snd">sound on</button></div>
+<script type="module" src="src/main.js"></script></body></html>
